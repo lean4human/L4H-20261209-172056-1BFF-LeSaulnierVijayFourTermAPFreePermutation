@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean index zero represents the first term, while the least possible value is one. Shifting all source indices by one preserves their order.",
+      "clause": "positive-integer-permutation",
+      "conclusion": "The witness must be a permutation of the entire positive-integer domain and must have the avoidance property stated in the later clause.",
+      "definitions": "The source permutation is a bijective enumeration. Lean uses an equivalence whose codomain is the subtype of natural numbers satisfying 0 < n.",
+      "dependencies": "The representation uses natural numbers, the positive subtype and the Mathlib equivalence type. Its mathematical meaning is already specified by bijectivity.",
+      "hypotheses": "The question imposes full coverage and uniqueness through the type of the witness. It has no external hypotheses on a chosen subset of integers.",
+      "nonvacuity": "The ordinary enumeration n ↦ n + 1 shows that the permutation type is inhabited. The avoidance requirement remains a separate condition on a witness.",
+      "quantifiers": "One existentially quantified bijection lists every positive integer exactly once over all natural indices. The same bijection is tested against every index quadruple.",
+      "scope_and_credit": "Page 2 of arXiv:1004.1740v1 records the question for all positive integers. Theorem 3 studies subsets through their upper and lower densities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position can participate. Adjacent positions qualify, and a skipped position also qualifies. Repeating an index cannot satisfy strict increase.",
+      "clause": "ordered-subsequence",
+      "conclusion": "Every increasing quadruple of positions is sent in that same order to the negated progression predicate, as required by the source word subsequence.",
+      "definitions": "A subsequence of length four consists of values at four positions visited in the order of the enumeration. The selected positions may have gaps.",
+      "dependencies": "This clause uses the strict order on natural indices and evaluates the single enumeration from the first clause at each selected position.",
+      "hypotheses": "The antecedents i < j, j < k and k < l ensure strict increase of positions. Natural-number typing supplies the displayed lower bound zero.",
+      "nonvacuity": "The domain always supplies ordered quadruples. Both (0, 1, 2, 3) and (0, 2, 4, 6) satisfy the three comparisons for every permutation.",
+      "quantifiers": "For a single proposed permutation, the formula universally ranges over four natural indices. Its three strict inequalities select precisely the valid quadruples.",
+      "scope_and_credit": "The page 2 paragraph uses subsequences in the positive-integer permutation problem. Its introductory Davis et al. example explicitly uses a least later index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive d gives an increasing progression and negative d gives a decreasing one. Zero would repeat values and is explicitly excluded.",
+      "clause": "signed-common-difference",
+      "conclusion": "The predicate holds precisely when each successor is the preceding value plus the same nonzero integer. This is the displayed four-term progression condition.",
+      "definitions": "Subtracting each predecessor from its successor in Lean’s three integer equalities gives exactly the three displayed differences, all equal to d.",
+      "dependencies": "The ordered positive values are cast into integers via Int.ofNat before the test, so the Lean equalities retain signed arithmetic.",
+      "hypotheses": "The only restriction on d in the progression predicate is d ≠ 0. The type ℤ includes both signs and both parities.",
+      "nonvacuity": "The values 1, 3, 5, 7 witness d = 2 and the values 7, 5, 3, 1 witness d = −2. The predicate recognizes progressions of either sign.",
+      "quantifiers": "For the given four ordered values the predicate asserts existence of one integer d shared by all three successive differences.",
+      "scope_and_credit": "The question immediately before Theorem 2 permits every nonzero common difference. The theorem supplies the construction for odd common differences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any ordered quadruple forming an increasing or decreasing progression defeats the proposed permutation. One with even common difference also defeats it.",
+      "clause": "avoidance",
+      "conclusion": "A proof exhibits an avoiding permutation. Classically the negation says that every such permutation has at least one ordered quadruple with nonzero common difference.",
+      "definitions": "Lean applies the negation to the full progression predicate on the values at i, j, k and l, using the same order and retaining all signed differences.",
+      "dependencies": "This clause combines the bijection, strict index comparisons, value coercions and signed progression predicate in the single definition wishpool_target_prop.",
+      "hypotheses": "The permutation has the positive-integer codomain and each tested quadruple satisfies strict index order. The test uses the common-difference definition in the preceding clause.",
+      "nonvacuity": "The identity-order enumeration has the subsequence 1, 2, 3, 4, which fires the progression predicate. This checks the force of the avoidance condition.",
+      "quantifiers": "The outer existence of p encloses universal quantification over ordered quadruples. Each quadruple must fail the inner existential progression predicate.",
+      "scope_and_credit": "LeSaulnier and Vijay record the existence question as open in v1. Davis, Entringer, Graham and Simmons supply the cited length-three and length-five results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a2647b729a1f3ea4b3fc34ddee238a0b0e108f3c01d4612a02b20fe3ac199db",
+  "repository": "lean4human/L4H-20261209-172056-1BFF-LeSaulnierVijayFourTermAPFreePermutation",
+  "reviewer_operation": "site-review-j2c-gSB9gDesfd01HjupGSGiwWrn22VMpizUt9j7VNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph before Theorem 2 supplies the whole question and its positive-integer permutation domain. The four clauses cover the single bijective enumeration, all strictly increasing index quadruples, the signed nonzero difference and the avoidance conclusion. The odd-difference construction, density bounds and distinct three-term questions are accounted for as related results. The frozen README, accepted bilingual text and Lean target agree on the direction of the existential question.",
+  "source_digest": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced",
+  "target_id": "proposition"
+}
