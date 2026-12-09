@@ -24,6 +24,30 @@
           "value": "答案将确定在全体正整数的排列中，最短可规避的等差子序列长度是四还是五。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index is allowed and repeated indices are excluded by strict order. Gapped selections count. Negative and positive differences count and zero is excluded.",
+        "correspondence": {
+          "conclusion": "There exists one permutation in which every strictly increasing quadruple of positions fails the four-term arithmetic-progression predicate.",
+          "correspondence": "The natural-index equivalence implements the exactly-once enumeration, strict inequalities encode subsequences, and the successive addition equations over integers encode the display formula. The outer existential and the inner negation reproduce the yes-instance of the question.",
+          "definitions": "A permutation is a bijection from the natural positions to all positive integers. A four-term AP is an ordered quadruple whose three successive differences equal one nonzero integer.",
+          "hypotheses": "Positions are strictly increasing and may have gaps. The range of p is the full positive-integer subtype. The signed common difference can have either parity.",
+          "reviewer": "site-review-j2c-gSB9gDesfd01HjupGSGiwWrn22VMpizUt9j7VNk",
+          "scope": "The target is the unrestricted four-term existence question on page 2. Theorem 2 addresses odd differences, Theorem 3 addresses subsets through density, and the page 4 questions concern three-term avoidance.",
+          "source_statement": "The paragraph immediately before Theorem 2 on page 2 of LeSaulnier and Vijay, arXiv:1004.1740v1, asks the corresponding avoidance question for four-term APs among permutations of the positive integers."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines its progression predicate and target at top level. The target depends on natural and integer arithmetic, the positive subtype, and the equivalence type.",
+        "domains": "The indices are natural numbers starting at zero, the values are positive natural numbers, and the difference in the progression predicate is a signed integer.",
+        "evidence": {
+          "audit_sha256": "93e17f0be9f43ad4c5062143711bcf9ea197e62533abb17d1479d35e25c4a27d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a2647b729a1f3ea4b3fc34ddee238a0b0e108f3c01d4612a02b20fe3ac199db"
+        },
+        "nonvacuity": "The natural order is a valid permutation and has the four-term subsequence 1, 2, 3, 4. The problem is whether any valid permutation satisfies the universal avoidance condition.",
+        "preparer": "site-publication-72ba1ef7aa1dcd91b6e8fdfc892cecd140234824",
+        "reviewer": "site-review-j2c-gSB9gDesfd01HjupGSGiwWrn22VMpizUt9j7VNk",
+        "source_sha256": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced",
+        "target_digest": "fd9f043e8b81ecf4459c792ba9eebc573ad94b07530c985343fc1d048b7b82ae"
+      },
       "source": {
         "authors": [
           "Timothy D. LeSaulnier",
@@ -35,7 +59,7 @@
         "revision": "72ba1ef7aa1dcd91b6e8fdfc892cecd140234824",
         "sha256": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd9f043e8b81ecf4459c792ba9eebc573ad94b07530c985343fc1d048b7b82ae"
     }
   }
