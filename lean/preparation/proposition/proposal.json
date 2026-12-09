@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a sequence $(a_n)_{n\\ge 0}$ listing every positive integer exactly once",
+      "id": "positive-integer-permutation",
+      "lean_fragment": "∃ p : ℕ ≃ {n : ℕ // 0 < n},",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four indices are strictly increasing and may have gaps.",
+      "id": "ordered-subsequence",
+      "lean_fragment": "∀ i j k l : ℕ, i < j → j < k → k < l →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_j-a_i=a_k-a_j=a_\\ell-a_k=d,\\qquad d\\in\\mathbb{Z}\\setminus\\{0\\}.\n$$",
+      "id": "signed-common-difference",
+      "lean_fragment": "∃ d : ℤ, d ≠ 0 ∧ b = a + d ∧ c = b + d ∧ e = c + d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no indices $0\\le i<j<k<\\ell$ give a four-term arithmetic progression $(a_i,a_j,a_k,a_\\ell)$?",
+      "id": "avoidance",
+      "lean_fragment": "∀ i j k l : ℕ, i < j → j < k → k < l →\n      ¬ leSaulnierVijayFourTermAP\n        (Int.ofNat ((p i).val)) (Int.ofNat ((p j).val))\n        (Int.ofNat ((p k).val)) (Int.ofNat ((p l).val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72ba1ef7aa1dcd91b6e8fdfc892cecd140234824",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target fixes the full existence question as a Lean proposition with a positive-integer bijection and signed arithmetic. A solution of either direction would settle that fixed proposition.",
+      "credit": "LeSaulnier and Vijay record the open question and prove the odd-difference case in their Theorem 2. They credit Davis, Entringer, Graham and Simmons (1977) for the results at lengths three and five.",
+      "motivation": "The known bounds from lengths three and five leave two possible values for the least avoidable progression length in a permutation of all positive integers. This question decides which value occurs.",
+      "statement": "Does there exist a sequence $(a_n)_{n\\ge 0}$ listing every positive integer exactly once such that no indices $0\\le i<j<k<\\ell$ give a four-term arithmetic progression $(a_i,a_j,a_k,a_\\ell)$? Such a progression would satisfy\n$$\na_j-a_i=a_k-a_j=a_\\ell-a_k=d,\\qquad d\\in\\mathbb{Z}\\setminus\\{0\\}.\n$$",
+      "title": "Can the positive integers be permuted to avoid four-term arithmetic progressions?"
+    },
+    "zh": {
+      "contribution": "冻结目标以到全体正整数的双射和有符号整数公差形式化这项存在性问题。证明该命题或其否定均可回答原问。",
+      "credit": "LeSaulnier 与 Vijay 在第 2 页记载此开放问题，并在定理 2 证明奇公差情形。该页将三项不可避免及五项可规避归功于 Davis、Entringer、Graham 与 Simmons（1977）。",
+      "motivation": "三项等差子序列不可避免，五项等差子序列可以规避。本题确定在全体正整数排列中，可规避的最短长度究竟是四还是五。",
+      "statement": "是否存在一个序列 $(a_n)_{n\\ge 0}$，使每个正整数恰好出现一次，并且不存在下标 $0\\le i<j<k<\\ell$，使得 $(a_i,a_j,a_k,a_\\ell)$ 构成四项等差数列？这样的等差数列满足\n$$\na_j-a_i=a_k-a_j=a_\\ell-a_k=d,\\qquad d\\in\\mathbb{Z}\\setminus\\{0\\}.\n$$",
+      "title": "正整数能否排列成不含四项等差子序列的序列？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172056-1BFF-LeSaulnierVijayFourTermAPFreePermutation",
+  "review_scope": {
+    "boundary_cases": "The first index is allowed and repeated indices are excluded by strict order. Gapped selections count. Negative and positive differences count and zero is excluded.",
+    "correspondence": {
+      "conclusion": "There exists one permutation in which every strictly increasing quadruple of positions fails the four-term arithmetic-progression predicate.",
+      "correspondence": "The natural-index equivalence implements the exactly-once enumeration, strict inequalities encode subsequences, and the successive addition equations over integers encode the display formula. The outer existential and the inner negation reproduce the yes-instance of the question.",
+      "definitions": "A permutation is a bijection from the natural positions to all positive integers. A four-term AP is an ordered quadruple whose three successive differences equal one nonzero integer.",
+      "hypotheses": "Positions are strictly increasing and may have gaps. The range of p is the full positive-integer subtype. The signed common difference can have either parity.",
+      "reviewer": "site-review-j2c-gSB9gDesfd01HjupGSGiwWrn22VMpizUt9j7VNk",
+      "scope": "The target is the unrestricted four-term existence question on page 2. Theorem 2 addresses odd differences, Theorem 3 addresses subsets through density, and the page 4 questions concern three-term avoidance.",
+      "source_statement": "The paragraph immediately before Theorem 2 on page 2 of LeSaulnier and Vijay, arXiv:1004.1740v1, asks the corresponding avoidance question for four-term APs among permutations of the positive integers."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its progression predicate and target at top level. The target depends on natural and integer arithmetic, the positive subtype, and the equivalence type.",
+    "domains": "The indices are natural numbers starting at zero, the values are positive natural numbers, and the difference in the progression predicate is a signed integer.",
+    "nonvacuity": "The natural order is a valid permutation and has the four-term subsequence 1, 2, 3, 4. The problem is whether any valid permutation satisfies the universal avoidance condition.",
+    "preparer": "site-publication-72ba1ef7aa1dcd91b6e8fdfc892cecd140234824",
+    "reviewer": "site-review-j2c-gSB9gDesfd01HjupGSGiwWrn22VMpizUt9j7VNk",
+    "source_sha256": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced",
+    "target_digest": "fd9f043e8b81ecf4459c792ba9eebc573ad94b07530c985343fc1d048b7b82ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timothy D. LeSaulnier",
+      "Sujith Vijay"
+    ],
+    "locator": "Printed and PDF p. 2, paragraph beginning “We now look at permutations of infinite subsets of integers,” immediately before Theorem 2. “The corresponding question for 4-term APs remains open.”",
+    "path": "README.md",
+    "prior_credit": "LeSaulnier and Vijay record the full question as open on p. 2. Their Theorem 2 proves the odd-common-difference case, and Theorem 3 gives an upper-density supremum of 1 and a lower-density supremum of at least 1/3 for subsets admitting such a permutation with unrestricted common difference. On p. 2 they credit Davis, Entringer, Graham and Simmons (1977) for unavoidability at length three and avoidance at length five.",
+    "revision": "72ba1ef7aa1dcd91b6e8fdfc892cecd140234824",
+    "sha256": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced"
+  },
+  "source_digest": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced",
+  "sources": {
+    "README.md": {
+      "sha256": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Four values in order with a common nonzero integer difference. -/\ndef leSaulnierVijayFourTermAP (a b c e : ℤ) : Prop :=\n  ∃ d : ℤ, d ≠ 0 ∧ b = a + d ∧ c = b + d ∧ e = c + d\n\n/-- The existence question on page 2 of arXiv:1004.1740v1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : ℕ ≃ {n : ℕ // 0 < n},\n    ∀ i j k l : ℕ, i < j → j < k → k < l →\n      ¬ leSaulnierVijayFourTermAP\n        (Int.ofNat ((p i).val)) (Int.ofNat ((p j).val))\n        (Int.ofNat ((p k).val)) (Int.ofNat ((p l).val))\n",
+    "state": "preparing",
+    "target_digest": "fd9f043e8b81ecf4459c792ba9eebc573ad94b07530c985343fc1d048b7b82ae"
+  },
+  "target_id": "proposition"
+}
