@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172056-1BFF-LeSaulnierVijayFourTermAPFreePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a sequence $(a_n)_{n\\ge 0}$ listing every positive integer exactly once such that no indices $0\\le i<j<k<\\ell$ give a four-term arithmetic progression $(a_i,a_j,a_k,a_\\ell)$? Such a progression would satisfy\n$$\na_j-a_i=a_k-a_j=a_\\ell-a_k=d,\\qquad d\\in\\mathbb{Z}\\setminus\\{0\\}.\n$$",
+          "title": "Can the positive integers be permuted to avoid four-term arithmetic progressions?",
+          "value": "The answer would determine whether four or five is the least progression length that a permutation of all positive integers can avoid."
+        },
+        "zh": {
+          "statement": "是否存在一个序列 $(a_n)_{n\\ge 0}$，使每个正整数恰好出现一次，并且不存在下标 $0\\le i<j<k<\\ell$，使得 $(a_i,a_j,a_k,a_\\ell)$ 构成四项等差数列？这样的等差数列满足\n$$\na_j-a_i=a_k-a_j=a_\\ell-a_k=d,\\qquad d\\in\\mathbb{Z}\\setminus\\{0\\}.\n$$",
+          "title": "正整数能否排列成不含四项等差子序列的序列？",
+          "value": "答案将确定在全体正整数的排列中，最短可规避的等差子序列长度是四还是五。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timothy D. LeSaulnier",
+          "Sujith Vijay"
+        ],
+        "locator": "Printed and PDF p. 2, paragraph beginning “We now look at permutations of infinite subsets of integers,” immediately before Theorem 2. “The corresponding question for 4-term APs remains open.”",
+        "path": "README.md",
+        "prior_credit": "LeSaulnier and Vijay record the full question as open on p. 2. Their Theorem 2 proves the odd-common-difference case, and Theorem 3 gives an upper-density supremum of 1 and a lower-density supremum of at least 1/3 for subsets admitting such a permutation with unrestricted common difference. On p. 2 they credit Davis, Entringer, Graham and Simmons (1977) for unavoidability at length three and avoidance at length five.",
+        "revision": "72ba1ef7aa1dcd91b6e8fdfc892cecd140234824",
+        "sha256": "ce7262058973cc7845de05dabfa6bc0e54d24c690c7e485a26d06f53c5755ced"
+      },
+      "state": "preparing",
+      "target_digest": "fd9f043e8b81ecf4459c792ba9eebc573ad94b07530c985343fc1d048b7b82ae"
+    }
+  }
 }
